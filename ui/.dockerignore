@@ -1,0 +1,36 @@
+# .dockerignore
+#
+# Files listed here are excluded from the Docker build context.
+#
+# WHY THIS MATTERS:
+# When you run "docker build", Docker sends the entire build context
+# (the directory) to the Docker daemon before the first FROM instruction
+# runs. A large build context means a slow build start — even if the
+# files are never COPYed into any stage.
+#
+# More importantly: .env must never enter the build context.
+# Even if it is not explicitly COPYed, it could be accidentally included
+# by a broad COPY . . instruction in a future edit.
+
+# Never send secrets to the build context
+.env
+
+# node_modules is reinstalled inside the container by npm ci.
+# Sending it would be huge (hundreds of MB) and pointless.
+node_modules
+
+# The dist/ output directory — rebuilt inside the container.
+dist
+
+# Webpack config files are COPYed via COPY . . but the build output
+# is what matters, not local compilation artefacts.
+*.log
+
+# Git history has no place in a Docker image
+.git
+.gitignore
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.vscode
